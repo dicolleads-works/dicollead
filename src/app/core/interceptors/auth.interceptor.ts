@@ -1,8 +1,12 @@
-import { inject } from '@angular/core';
-import { HttpInterceptorFn } from '@angular/common/http';
-import { TokenService } from '../auth/token.service';
+import { inject } from "@angular/core";
+import { HttpInterceptorFn } from "@angular/common/http";
+import { TokenService } from "../auth/token.service";
 
 export const authInterceptor: HttpInterceptorFn = (request, next) => {
   const token = inject(TokenService).get();
-  return next(token ? request.clone({ setHeaders: { Authorization: `Bearer ${token}` } }) : request);
+  return next(
+    token
+      ? request.clone({ setHeaders: { Authorization: `Bearer ${token}` } })
+      : request,
+  );
 };
