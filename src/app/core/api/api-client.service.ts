@@ -1,45 +1,46 @@
+import {
+  HttpClient,
+  HttpContext,
+  HttpHeaders,
+  HttpParams,
+} from "@angular/common/http";
 import { inject, Injectable } from "@angular/core";
-import { HttpClient, HttpParams } from "@angular/common/http";
-import { Observable } from "rxjs";
-
 import { APP_CONFIG } from "../config/app-config";
-
+export interface ApiRequestOptions {
+  params?: Record<string, string | number | boolean | null | undefined>;
+  headers?: HttpHeaders | Record<string, string>;
+  context?: HttpContext;
+}
 @Injectable({ providedIn: "root" })
 export class ApiClientService {
   private readonly http = inject(HttpClient);
   private readonly config = inject(APP_CONFIG);
-
-  get<T>(
-    path: string,
-    params?: Record<string, string | number | boolean>,
-  ): Observable<T> {
-    const httpParams = new HttpParams({
+  get<T>(p: string, o: ApiRequestOptions = {}) {
+    return this.http.get<T>(this.url(p), this.options(o));
+  }
+  post<T>(p: string, b: unknown, o: ApiRequestOptions = {}) {
+    return this.http.post<T>(this.url(p), b, this.options(o));
+  }
+  put<T>(p: string, b: unknown, o: ApiRequestOptions = {}) {
+    return this.http.put<T>(this.url(p), b, this.options(o));
+  }
+  patch<T>(p: string, b: unknown, o: ApiRequestOptions = {}) {
+    return this.http.patch<T>(this.url(p), b, this.options(o));
+  }
+  delete<T>(p: string, o: ApiRequestOptions = {}) {
+    return this.http.delete<T>(this.url(p), this.options(o));
+  }
+  private url(p: string) {
+    return `${this.config.apiBaseUrl.replace(/\/+$/, "")}/${p.replace(/^\//, "")}`;
+  }
+  private options(o: ApiRequestOptions) {
+    const params = new HttpParams({
       fromObject: Object.fromEntries(
-        Object.entries(params ?? {}).map(([key, value]) => [
-          key,
-          String(value),
-        ]),
+        Object.entries(o.params ?? {})
+          .filter(([, v]) => v !== null && v !== undefined)
+          .map(([k, v]) => [k, String(v)]),
       ),
     });
-
-    return this.http.get<T>(`${this.config.apiBaseUrl}/${path}`, {
-      params: httpParams,
-    });
-  }
-
-  post<T>(path: string, body: unknown): Observable<T> {
-    return this.http.post<T>(`${this.config.apiBaseUrl}/${path}`, body);
-  }
-
-  put<T>(path: string, body: unknown): Observable<T> {
-    return this.http.put<T>(`${this.config.apiBaseUrl}/${path}`, body);
-  }
-
-  patch<T>(path: string, body: unknown): Observable<T> {
-    return this.http.patch<T>(`${this.config.apiBaseUrl}/${path}`, body);
-  }
-
-  delete<T>(path: string): Observable<T> {
-    return this.http.delete<T>(`${this.config.apiBaseUrl}/${path}`);
+    return { params, headers: o.headers, context: o.context };
   }
 }

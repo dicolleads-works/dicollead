@@ -1,37 +1,16 @@
 # Dicol Lead
+Angular 20.3 standalone application foundation.
 
-Angular standalone application scaffold with authentication and initial task management.
+## Requirements
+Node.js 22.12.x within Node 22 and npm 10+.
 
-## Runtime dependencies
-- Angular 20.3 packages
-- RxJS 7.8
-- Zone.js 0.15
-- tslib 2.8
-
-## Development dependencies
-- Angular CLI and build tooling 20.3
-- TypeScript 5.9
-- Jasmine and Karma test tooling
-- ESLint 9
-
-## Module references
-- `app.routes.ts` lazy-loads Authentication and Tasks.
-- Authentication depends on Core API, Auth, Guards, Interceptor, Router, Reactive Forms, and RxJS.
-- Tasks depend on Core API, Auth Guard, Router, Reactive Forms, DatePipe, RxJS, and Signals.
-- Core has no feature-module dependency. Features may reference Core and Shared, but features must not reference each other directly.
-
-## API endpoints
-- POST `/api/auth/otp/request`, `/verify`, `/pin`, `/login`, `/refresh`, `/logout`
-- GET/POST `/api/tasks`
-- GET/PUT/DELETE `/api/tasks/:id`
-
-## Run
+## Setup and quality
 ```bash
-npm install
+npm ci
 npm start
+npm run quality
 ```
 
-API base URL: `https://localhost:7001/api` in `src/environments/environment.ts`.
+`core` contains API/configuration/interceptors; `layout` contains the responsive shell; `shared` contains reusable UI states; `features` contains lazy-loaded business features.
 
-## Security
-Keep access tokens in memory. Prefer a short-lived access token and an HttpOnly, Secure, SameSite refresh cookie. Replace the temporary generated device ID with a backend-issued registered-device ID.
+Development API: `https://localhost:7001/api`. Replace the production placeholder in `environment.production.ts` before deployment. Never commit secrets to Angular environment files.
