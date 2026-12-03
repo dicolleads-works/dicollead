@@ -150,3 +150,32 @@ button {
 .button-danger {
   background: var(--color-error);
 }
+
+/* Append to src/styles.scss */
+.auth-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: linear-gradient(135deg, #eff6ff, #f8fafc);
+}
+.auth-card {
+  width: min(28rem, 100%);
+  padding: 2rem;
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: 0 10px 30px rgb(15 23 42 / 10%);
+}
+.auth-card a {
+  display: block;
+  margin-top: 1rem;
+}
+.auth-card button {
+  width: 100%;
+  margin-top: 0.5rem;
+}
+.field-error {
+  color: var(--color-error);
+  font-size: 0.9rem;
+}

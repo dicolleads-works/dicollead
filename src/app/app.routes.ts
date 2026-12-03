@@ -1,7 +1,10 @@
 import { Routes } from "@angular/router";
+import { authGuard } from "./core/guards/auth.guard";
+import { guestGuard } from "./core/guards/guest.guard";
 export const routes: Routes = [
   {
     path: "auth",
+    canMatch: [guestGuard],
     loadChildren: () =>
       import("./features/authentication/authentication.routes").then(
         (m) => m.AUTHENTICATION_ROUTES,
@@ -9,6 +12,7 @@ export const routes: Routes = [
   },
   {
     path: "",
+    canActivate: [authGuard],
     loadComponent: () =>
       import("./layout/app-shell/app-shell.component").then(
         (m) => m.AppShellComponent,
@@ -18,6 +22,13 @@ export const routes: Routes = [
         path: "tasks",
         loadChildren: () =>
           import("./features/tasks/tasks.routes").then((m) => m.TASK_ROUTES),
+      },
+      {
+        path: "settings/devices",
+        loadComponent: () =>
+          import("./features/devices/pages/device-list/device-list.component").then(
+            (m) => m.DeviceListComponent,
+          ),
       },
       {
         path: "dashboard",

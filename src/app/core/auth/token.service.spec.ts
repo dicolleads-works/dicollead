@@ -1,0 +1,1 @@
+import { TestBed } from '@angular/core/testing';import { TokenService } from './token.service';describe('TokenService',()=>{it('stores only in memory and clears token',()=>{TestBed.configureTestingModule({});const s=TestBed.inject(TokenService);s.set('token');expect(s.get()).toBe('token');s.clear();expect(s.get()).toBeNull();});});

@@ -3,7 +3,7 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "dicol-lead": {
+    "dicollead": {
       "projectType": "application",
       "schematics": {},
       "root": "",
@@ -13,7 +13,7 @@
         "build": {
           "builder": "@angular-devkit/build-angular:application",
           "options": {
-            "outputPath": "dist/dicol-lead",
+            "outputPath": "dist/dicollead",
             "index": "src/index.html",
             "browser": "src/main.ts",
             "polyfills": ["zone.js"],
@@ -49,8 +49,8 @@
         "serve": {
           "builder": "@angular-devkit/build-angular:dev-server",
           "configurations": {
-            "production": { "buildTarget": "dicol-lead:build:production" },
-            "development": { "buildTarget": "dicol-lead:build:development" }
+            "production": { "buildTarget": "dicollead:build:production" },
+            "development": { "buildTarget": "dicollead:build:development" }
           },
           "defaultConfiguration": "development"
         },

@@ -1,8 +1,4 @@
 import { inject } from '@angular/core';
-import { CanActivateFn, Router } from '@angular/router';
+import { CanMatchFn, Router } from '@angular/router';
 import { AuthService } from '../auth/auth.service';
-
-export const guestGuard: CanActivateFn = () => {
-  const auth = inject(AuthService);
-  return !auth.isAuthenticated() || inject(Router).createUrlTree(['/tasks']);
-};
+export const guestGuard: CanMatchFn = () => !inject(AuthService).isAuthenticated() || inject(Router).createUrlTree(['/tasks']);

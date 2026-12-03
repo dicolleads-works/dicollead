@@ -1,9 +1,10 @@
-import { Injectable } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 
 @Injectable({ providedIn: 'root' })
 export class TokenService {
-  private accessToken: string | null = null;
-  set(token: string): void { this.accessToken = token; }
-  get(): string | null { return this.accessToken; }
-  clear(): void { this.accessToken = null; }
+  private readonly tokenState = signal<string | null>(null);
+  readonly token = this.tokenState.asReadonly();
+  set(token: string): void { this.tokenState.set(token); }
+  get(): string | null { return this.tokenState(); }
+  clear(): void { this.tokenState.set(null); }
 }

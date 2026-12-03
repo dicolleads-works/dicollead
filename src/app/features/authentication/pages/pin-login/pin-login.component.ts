@@ -1,13 +1,3 @@
-import { Component, inject } from '@angular/core';
-import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
-import { AuthService } from '../../../../core/auth/auth.service';
-
-@Component({ standalone:true, imports:[ReactiveFormsModule], template:`<main><h1>Sign in</h1><form [formGroup]="form" (ngSubmit)="submit()">
-<label>Phone<input formControlName="phoneNumber" autocomplete="tel" /></label><label>PIN<input type="password" inputmode="numeric" formControlName="pin" /></label>
-<button [disabled]="form.invalid">Sign in</button>@if(error){<p role="alert">{{error}}</p>}</form></main>` })
-export class PinLoginComponent {
- private readonly auth=inject(AuthService); private readonly router=inject(Router); error='';
- readonly form=new FormGroup({phoneNumber:new FormControl('',{nonNullable:true,validators:[Validators.required]}),pin:new FormControl('',{nonNullable:true,validators:[Validators.required,Validators.pattern(/^\d{6}$/)]})});
- submit():void{if(this.form.invalid)return;const v=this.form.getRawValue();const deviceId=crypto.randomUUID();this.auth.login(v.phoneNumber,v.pin,deviceId).subscribe({next:()=>void this.router.navigate(['/tasks']),error:()=>this.error='Invalid phone number or PIN.'});}
-}
+import { Component, inject } from '@angular/core';import { FormControl,FormGroup,ReactiveFormsModule,Validators } from '@angular/forms';import { ActivatedRoute,Router,RouterLink } from '@angular/router';import { finalize } from 'rxjs';import { AuthService } from '../../../../core/auth/auth.service';import { e164PhoneValidator,sixDigitPinValidator } from '../../validators/auth.validators';
+@Component({standalone:true,imports:[ReactiveFormsModule,RouterLink],template:`<main class="auth-page"><form class="auth-card" [formGroup]="form" (ngSubmit)="submit()"><h1>Sign in</h1><label>Phone number<input formControlName="phoneNumber" autocomplete="tel" placeholder="+919876543210" /></label><label>PIN<input type="password" inputmode="numeric" maxlength="6" formControlName="pin" autocomplete="current-password" /></label><button [disabled]="form.invalid||submitting">{{submitting?'Signing in…':'Sign in'}}</button><a routerLink="/auth/reset-pin">Forgot PIN?</a><a routerLink="/auth/register">Create account</a></form></main>`})
+export class PinLoginComponent{private readonly auth=inject(AuthService);private readonly router=inject(Router);private readonly route=inject(ActivatedRoute);submitting=false;readonly form=new FormGroup({phoneNumber:new FormControl('',{nonNullable:true,validators:[Validators.required,e164PhoneValidator]}),pin:new FormControl('',{nonNullable:true,validators:[Validators.required,sixDigitPinValidator]})});submit():void{if(this.form.invalid)return;this.submitting=true;const v=this.form.getRawValue();this.auth.login(v.phoneNumber,v.pin).pipe(finalize(()=>this.submitting=false)).subscribe(()=>void this.router.navigateByUrl(this.safeReturnUrl()));}private safeReturnUrl():string{const url=this.route.snapshot.queryParamMap.get('returnUrl');return url?.startsWith('/')&&!url.startsWith('//')?url:'/tasks';}}
