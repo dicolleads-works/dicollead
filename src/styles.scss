@@ -179,3 +179,23 @@ button {
   color: var(--color-error);
   font-size: 0.9rem;
 }
+
+/* Append to src/styles.scss */
+.top-nav-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.top-nav-actions a {
+  color: #fff;
+}
+.top-nav-actions button {
+  min-height: 38px;
+}
+@media (max-width: 767px) {
+  .top-nav > span,
+  .top-nav-actions a {
+    display: none;
+  }
+}
